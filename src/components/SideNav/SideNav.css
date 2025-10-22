@@ -1,0 +1,24 @@
+.side-nav {
+  width: 200px;
+  background-color: #f8f9fa;
+  padding: 24px 0;
+  border-right: 1px solid #e1e4e8;
+}
+
+.nav-item {
+  padding: 12px 24px;
+  cursor: pointer;
+  color: #172b4d;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.nav-item:hover {
+  background-color: #eef0f2;
+}
+
+.nav-item.active {
+  background-color: #e4f0f6;
+  color: #0079bf;
+  font-weight: 500;
+}

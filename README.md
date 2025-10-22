@@ -25,3 +25,11 @@
 
 ## Примерный дизайн проекта 
 https://www.figma.com/design/N2BL6Waw1ym44Q1YGWKhmv/Full_stack?node-id=10-8&t=Mu4NwWbijHC8UGGL-1
+
+## Код для запуска веб приложения
+
+- `npm install react-scripts react react-dom` 
+
+## Доступные скрипты
+
+- `npm start` - запуск development сервера
