@@ -1,9 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './UserInfo.css';
 
 const UserInfo = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef();
+  const navigate = useNavigate();
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -15,7 +17,7 @@ const UserInfo = () => {
   };
 
   const handleSettings = () => {
-    console.log('Настройки');
+    navigate('/settings');
     setIsMenuOpen(false);
   };
 

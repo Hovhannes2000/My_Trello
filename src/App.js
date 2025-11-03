@@ -1,20 +1,35 @@
-import { useState } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import HomePage from './pages/HomePage';
+import SettingsPage from './pages/SettingsPage';
+import BoardPage from './pages/BoardPage';
+import { useTheme } from './hooks/useTheme';
 import './App.css';
 
 const App = () => {
-  const [boards, setBoards] = useState([
-    { id: 1, title: 'Название Доски 1' },
-    { id: 2, title: 'Название Доски 2' }
-  ]);
-
-  const addBoard = (newBoard) => {
-    setBoards([...boards, newBoard]);
-  };
+  const { colorScheme } = useTheme();
 
   return (
-    <div className="app">
-      <HomePage boards={boards} onAddBoard={addBoard} />
+    <div 
+      className="app"
+      style={{
+        '--primary-color': colorScheme.colors.primary,
+        '--primary-hover': colorScheme.colors.primaryHover,
+        '--background-color': colorScheme.colors.background,
+        '--surface-color': colorScheme.colors.surface,
+        '--text-primary': colorScheme.colors.textPrimary,
+        '--text-secondary': colorScheme.colors.textSecondary,
+        '--border-color': colorScheme.colors.border,
+        '--shadow-color': colorScheme.colors.shadow,
+        '--success-color': colorScheme.colors.success,
+        '--warning-color': colorScheme.colors.warning,
+        '--danger-color': colorScheme.colors.danger
+      }}
+    >
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/board/:boardId" element={<BoardPage />} />
+      </Routes>
     </div>
   );
 };

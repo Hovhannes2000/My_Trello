@@ -18,6 +18,13 @@ const SearchSection = () => {
     setSearchQuery(e.target.value);
   };
 
+  const handleKeyDown = (e) => {
+    if (e.key === 'Escape') {
+      setSearchQuery('');
+      setShowSearchInput(false);
+    }
+  };
+
   return (
     <div className="search-section">
       {showSearchInput ? (
@@ -28,6 +35,7 @@ const SearchSection = () => {
           placeholder="Поиск доски..."
           value={searchQuery}
           onChange={handleSearchChange}
+          onKeyDown={handleKeyDown}
           onBlur={handleSearchBlur}
         />
       ) : (

@@ -31,5 +31,5 @@ https://www.figma.com/design/N2BL6Waw1ym44Q1YGWKhmv/Full_stack?node-id=10-8&t=Mu
 - `npm install react-scripts react react-dom` 
 
 ## Доступные скрипты
-
+- `npm run server` - Запуск json-server
 - `npm start` - запуск development сервера

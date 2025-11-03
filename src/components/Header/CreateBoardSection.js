@@ -1,23 +1,38 @@
 import { useState } from 'react';
+import { useMutation } from '../../hooks/useApi';
 
-const CreateBoardSection = ({ onAddBoard }) => {
+const CreateBoardSection = ({ onBoardCreated }) => {
   const [newBoardTitle, setNewBoardTitle] = useState('');
   const [showBoardInput, setShowBoardInput] = useState(false);
+  const { mutate: createBoardMutation, loading } = useMutation('POST');
 
-  const createBoard = () => {
-    if (newBoardTitle.trim()) {
-      const newBoard = {
-        id: Date.now(),
-        title: newBoardTitle
-      };
-      onAddBoard(newBoard);
-      setNewBoardTitle('');
-      setShowBoardInput(false);
+  const createBoard = async () => {
+    if (newBoardTitle.trim() && !loading) {
+      try {
+        await createBoardMutation('/boards', {
+          title: newBoardTitle.trim()
+        });
+        setNewBoardTitle('');
+        setShowBoardInput(false);
+        onBoardCreated(); // Обновляем список досок
+      } catch (error) {
+        console.error('Ошибка при создании доски:', error);
+        alert('Не удалось создать доску');
+      }
     }
   };
 
   const handleCreateClick = () => {
     setShowBoardInput(true);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      createBoard();
+    } else if (e.key === 'Escape') {
+      setNewBoardTitle('');
+      setShowBoardInput(false);
+    }
   };
 
   return (
@@ -31,7 +46,9 @@ const CreateBoardSection = ({ onAddBoard }) => {
             placeholder="Введите название доски"
             value={newBoardTitle}
             onChange={(e) => setNewBoardTitle(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && createBoard()}
+            onKeyDown={handleKeyDown}
+            onBlur={createBoard}
+            disabled={loading}
           />
         </div>
       ) : (

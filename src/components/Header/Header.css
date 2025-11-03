@@ -3,9 +3,10 @@
   justify-content: space-between;
   align-items: center;
   padding: 16px 24px;
-  background-color: #ffffff;
-  border-bottom: 1px solid #e1e4e8;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background-color: var(--surface-color);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 1px 3px var(--shadow-color);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .header-left {
@@ -17,8 +18,9 @@
 .app-title {
   font-size: 30px;
   font-weight: 600;
-  color: #172b4d;
+  color: var(--text-primary);
   margin: 0;
+  transition: color 0.3s ease;
 }
 
 .create-board-section {
@@ -31,13 +33,13 @@
   padding: 8px 16px;
   cursor: pointer;
   font-size: 14px;
-  color: #172b4d;
+  color: var(--text-primary);
   border-radius: 4px;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, color 0.3s ease;
 }
 
 .create-board-btn:hover {
-  background-color: #f4f5f7;
+  background-color: var(--background-color);
 }
 
 .input-wrapper {
@@ -51,16 +53,22 @@
 .board-input {
   width: 280px;
   padding: 8px 12px;
-  border: 1px solid #dfe1e6;
+  border: 1px solid var(--border-color);
   border-radius: 4px;
   font-size: 14px;
-  background-color: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+  box-shadow: 0 2px 8px var(--shadow-color);
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.board-input::placeholder {
+  color: var(--text-secondary);
 }
 
 .board-input:focus {
   outline: none;
-  border-color: #0079bf;
+  border-color: var(--primary-color);
 }
 
 .header-right {
@@ -76,28 +84,33 @@
 .search-input {
   width: 200px;
   padding: 8px 12px;
-  border: 1px solid #dfe1e6;
+  border: 1px solid var(--border-color);
   border-radius: 4px;
   font-size: 14px;
-  background-color: #ffffff;
-  transition: width 0.2s;
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+  transition: width 0.2s, border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.search-input::placeholder {
+  color: var(--text-secondary);
 }
 
 .search-input:focus {
   outline: none;
-  border-color: #0079bf;
+  border-color: var(--primary-color);
   width: 250px;
 }
 
 .search-text {
-  color: #172b4d;
+  color: var(--text-primary);
   font-size: 14px;
   cursor: pointer;
   padding: 8px 12px;
   border-radius: 4px;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, color 0.3s ease;
 }
 
 .search-text:hover {
-  background-color: #f4f5f7;
+  background-color: var(--background-color);
 }

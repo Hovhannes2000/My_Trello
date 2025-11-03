@@ -1,16 +1,29 @@
 import Header from '../components/Header/Header';
 import SideNav from '../components/SideNav/SideNav';
 import BoardsContainer from '../components/BoardsContainer/BoardsContainer';
+import { useApi } from '../hooks/useApi';
 import './HomePage.css';
 
-const HomePage = ({ boards, onAddBoard }) => {
+const HomePage = () => {
+  const { data: boards, loading, error, refetch } = useApi('/boards');
+
+  const handleBoardUpdate = () => {
+    refetch();
+  };
+
+  if (loading) return <div className="home-page">Загрузка...</div>;
+  if (error) return <div className="home-page">Ошибка: {error}</div>;
+
   return (
     <div className="home-page">
-      <Header onAddBoard={onAddBoard} />
+      <Header onBoardCreated={handleBoardUpdate} />
       
       <main className="main-content">
         <SideNav />
-        <BoardsContainer boards={boards} />
+        <BoardsContainer 
+          boards={boards || []} 
+          onBoardsUpdate={handleBoardUpdate} 
+        />
       </main>
     </div>
   );
