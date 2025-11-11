@@ -38,24 +38,31 @@ export const useApi = (endpoint) => {
   return { data, loading, error, refetch };
 };
 
-export const useMutation = (method = 'POST') => {
+export const useMutation = (method = 'GET', commonHeaders = {}) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const mutate = async (endpoint, body) => {
+  const mutate = async (endpoint, body = null, headers = {}) => {
     try {
       setLoading(true);
       setError(null);
       
+      const isFormData = body instanceof FormData;
+      
       const config = {
         method,
         headers: {
-          'Content-Type': 'application/json',
+          ...commonHeaders,
+          ...headers,
         },
       };
       
+      if (!isFormData && !config.headers['Content-Type']) {
+        config.headers['Content-Type'] = 'application/json';
+      }
+
       if (body && method !== 'GET') {
-        config.body = JSON.stringify(body);
+        config.body = isFormData ? body : JSON.stringify(body);
       }
       
       const response = await fetch(`${API_BASE}${endpoint}`, config);
@@ -64,7 +71,6 @@ export const useMutation = (method = 'POST') => {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
       
-      // Для DELETE может не быть тела ответа
       if (method === 'DELETE' && response.status === 200) {
         return { success: true };
       }
