@@ -23,6 +23,7 @@ const UserInfo = () => {
 
   const handleLogout = () => {
     console.log('Выйти');
+    navigate(`/auth`);
     setIsMenuOpen(false);
   };
 
