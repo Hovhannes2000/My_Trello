@@ -1,8 +1,8 @@
-/* BoardPage.css */
 .board-page {
   min-height: 100vh;
   background-color: var(--background-color);
   transition: background-color 0.3s ease;
+  padding-bottom: 24px;
 }
 
 .board-header {
@@ -12,6 +12,8 @@
   background-color: var(--surface-color);
   border-bottom: 1px solid var(--border-color);
   transition: background-color 0.3s ease, border-color 0.3s ease;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .back-button {
@@ -23,7 +25,6 @@
   padding: 8px 16px;
   border-radius: 4px;
   transition: background-color 0.2s;
-  margin-right: 16px;
 }
 
 .back-button:hover {
@@ -36,31 +37,70 @@
   color: var(--text-primary);
   margin: 0;
   transition: color 0.3s ease;
+  flex: 1;
+  min-width: 200px;
 }
 
-.board-content {
-  padding: 40px 24px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.board-page-content {
+  padding: 24px;
+  overflow-x: auto;
+  min-height: calc(100vh - 120px);
 }
 
-.board-placeholder {
+.loading-columns {
   text-align: center;
-  color: var(--text-secondary);
-  background-color: var(--surface-color);
   padding: 40px;
+  color: var(--text-secondary);
+}
+
+.columns-container {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  min-height: 400px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 16px;
+}
+
+.add-column-section {
+  background-color: var(--surface-color);
   border-radius: 8px;
+  padding: 16px;
+  min-width: 280px;
+  max-width: 280px;
+  transition: background-color 0.3s ease;
+  align-self: flex-start;
+  flex-shrink: 0;
+}
+
+.add-column-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-column-input input {
+  padding: 8px 12px;
   border: 1px solid var(--border-color);
-  max-width: 400px;
-  width: 100%;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
 }
 
-.board-placeholder p {
-  margin: 0 0 16px 0;
-  font-size: 16px;
+.add-column-input input:focus {
+  outline: none;
+  border-color: var(--primary-color);
 }
 
-.board-placeholder p:last-child {
-  margin-bottom: 0;
+.add-column-input input::placeholder {
+  color: var(--text-secondary);
+}
+
+.add-column-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
