@@ -3,6 +3,7 @@ import HomePage from './pages/HomePage';
 import SettingsPage from './pages/SettingsPage';
 import BoardPage from './pages/BoardPage';
 import { useTheme } from './hooks/useTheme';
+import AuthPage from './pages/AuthPage'
 import './App.css';
 
 const App = () => {
@@ -26,6 +27,7 @@ const App = () => {
       }}
     >
       <Routes>
+        <Route path="/auth" element={<AuthPage />} />
         <Route path="/" element={<HomePage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/board/:boardId" element={<BoardPage />} />
