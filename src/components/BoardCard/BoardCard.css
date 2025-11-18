@@ -1,0 +1,56 @@
+.board-card {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+  border-radius: 8px;
+  padding: 20px;
+  min-height: 100px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.3s ease;
+  box-shadow: 0 2px 4px var(--shadow-color);
+  position: relative;
+}
+
+.board-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+.board-content {
+  position: relative;
+  height: 100%;
+}
+
+.board-title {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  padding-right: 30px;
+}
+
+.delete-board-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.delete-board-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.delete-board-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

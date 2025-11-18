@@ -1,0 +1,51 @@
+{
+  "boards": [
+    {
+      "id": 1,
+      "title": "Рабочие задачи"
+    },
+    {
+      "id": 2,
+      "title": "Личные проекты"
+    },
+    {
+      "id": 3,
+      "title": "Обучение"
+    },
+    {
+      "title": "dawsa",
+      "id": 5
+    }
+  ],
+  "columns": [
+    {
+      "id": 1,
+      "title": "Сделать",
+      "boardId": 1,
+      "order": 1
+    },
+    {
+      "id": 2,
+      "title": "В процессе",
+      "boardId": 1,
+      "order": 2
+    },
+    {
+      "id": 3,
+      "title": "Готово",
+      "boardId": 1,
+      "order": 3
+    }
+  ],
+  "cards": [
+    {
+      "title": "закончить 4ое дз full stack",
+      "description": "",
+      "columnId": 1,
+      "order": 1,
+      "labels": [],
+      "dueDate": null,
+      "id": 1
+    }
+  ]
+}

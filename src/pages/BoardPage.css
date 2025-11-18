@@ -1,0 +1,106 @@
+.board-page {
+  min-height: 100vh;
+  background-color: var(--background-color);
+  transition: background-color 0.3s ease;
+  padding-bottom: 24px;
+}
+
+.board-header {
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  background-color: var(--surface-color);
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.back-button:hover {
+  background-color: var(--background-color);
+}
+
+.board-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  transition: color 0.3s ease;
+  flex: 1;
+  min-width: 200px;
+}
+
+.board-page-content {
+  padding: 24px;
+  overflow-x: auto;
+  min-height: calc(100vh - 120px);
+}
+
+.loading-columns {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-secondary);
+}
+
+.columns-container {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  min-height: 400px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 16px;
+}
+
+.add-column-section {
+  background-color: var(--surface-color);
+  border-radius: 8px;
+  padding: 16px;
+  min-width: 280px;
+  max-width: 280px;
+  transition: background-color 0.3s ease;
+  align-self: flex-start;
+  flex-shrink: 0;
+}
+
+.add-column-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-column-input input {
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.add-column-input input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.add-column-input input::placeholder {
+  color: var(--text-secondary);
+}
+
+.add-column-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
