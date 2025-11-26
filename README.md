@@ -33,3 +33,18 @@ https://www.figma.com/design/N2BL6Waw1ym44Q1YGWKhmv/Full_stack?node-id=10-8&t=Mu
 ## Доступные скрипты
 - `npm run server` - Запуск json-server
 - `npm start` - запуск development сервера
+
+# Backend
+
+## Загрузка нужных библиотек
+- `cd backend`
+- `python3 -m venv env`
+- `source env/bin/activate`
+- `pip install -r requirements.txt`
+
+## Запуск бекенда
+- `cd app`
+- `./manage.py runserver`
+
+логин - admin
+пароль - 123
