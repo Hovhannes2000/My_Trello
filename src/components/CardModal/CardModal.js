@@ -5,7 +5,7 @@ import './CardModal.css';
 const CardModal = ({ card, onClose, onUpdate }) => {
   const [title, setTitle] = useState(card.title);
   const [description, setDescription] = useState(card.description || '');
-  const [dueDate, setDueDate] = useState(card.dueDate || '');
+  const [dueDate, setDueDate] = useState(card.due_date || card.dueDate || '');
   const [labels, setLabels] = useState(card.labels || []);
   const { mutate: updateCard, loading: updating } = useMutation('PATCH');
   const { mutate: deleteCard } = useMutation('DELETE');
@@ -37,7 +37,7 @@ const CardModal = ({ card, onClose, onUpdate }) => {
       await updateCard(`/cards/${card.id}`, {
         title: title.trim(),
         description: description.trim(),
-        dueDate: dueDate || null,
+        due_date: dueDate || null,
         labels
       });
       onUpdate();

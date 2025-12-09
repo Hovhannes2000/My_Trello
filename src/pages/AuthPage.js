@@ -1,20 +1,48 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../hooks/useApi';
 import './AuthPage.css';
 
 const AuthPage = () => {
   const [isLogin, setIsLogin] = useState(true);
   const [formData, setFormData] = useState({
+    username: '',
     email: '',
     password: '',
-    name: ''
+    password2: '',
+    first_name: '',
+    last_name: ''
   });
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  
   const navigate = useNavigate();
+  const { login, register } = useAuth();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Form data:', formData);
-    navigate('/');
+    setError('');
+    setLoading(true);
+
+    try {
+      let result;
+      
+      if (isLogin) {
+        result = await login(formData.username, formData.password);
+      } else {
+        result = await register(formData);
+      }
+
+      if (result.success) {
+        navigate('/');
+      } else {
+        setError(result.error || 'Произошла ошибка');
+      }
+    } catch (err) {
+      setError('Произошла ошибка при авторизации');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleChange = (e) => {
@@ -34,32 +62,68 @@ const AuthPage = () => {
           </p>
         </div>
 
+        {error && (
+          <div className="auth-error">
+            {error}
+          </div>
+        )}
+
         <form className="auth-form" onSubmit={handleSubmit}>
           {!isLogin && (
-            <div className="form-group">
-              <label htmlFor="name" className="form-label">Имя</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                className="form-input"
-                placeholder="Введите ваше имя"
-                value={formData.name}
-                onChange={handleChange}
-                required
-              />
-            </div>
+            <>
+              <div className="form-group">
+                <label htmlFor="first_name" className="form-label">Имя</label>
+                <input
+                  type="text"
+                  id="first_name"
+                  name="first_name"
+                  className="form-input"
+                  placeholder="Введите ваше имя"
+                  value={formData.first_name}
+                  onChange={handleChange}
+                  required={!isLogin}
+                />
+              </div>
+              
+              <div className="form-group">
+                <label htmlFor="last_name" className="form-label">Фамилия</label>
+                <input
+                  type="text"
+                  id="last_name"
+                  name="last_name"
+                  className="form-input"
+                  placeholder="Введите вашу фамилию"
+                  value={formData.last_name}
+                  onChange={handleChange}
+                  required={!isLogin}
+                />
+              </div>
+              
+              <div className="form-group">
+                <label htmlFor="email" className="form-label">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  className="form-input"
+                  placeholder="Введите ваш email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required={!isLogin}
+                />
+              </div>
+            </>
           )}
 
           <div className="form-group">
-            <label htmlFor="email" className="form-label">Email</label>
+            <label htmlFor="username" className="form-label">Имя пользователя</label>
             <input
-              type="email"
-              id="email"
-              name="email"
+              type="text"
+              id="username"
+              name="username"
               className="form-input"
-              placeholder="Введите ваш email"
-              value={formData.email}
+              placeholder="Введите имя пользователя"
+              value={formData.username}
               onChange={handleChange}
               required
             />
@@ -79,8 +143,28 @@ const AuthPage = () => {
             />
           </div>
 
-          <button type="submit" className="auth-button">
-            {isLogin ? 'Войти' : 'Зарегистрироваться'}
+          {!isLogin && (
+            <div className="form-group">
+              <label htmlFor="password2" className="form-label">Подтвердите пароль</label>
+              <input
+                type="password"
+                id="password2"
+                name="password2"
+                className="form-input"
+                placeholder="Подтвердите ваш пароль"
+                value={formData.password2}
+                onChange={handleChange}
+                required={!isLogin}
+              />
+            </div>
+          )}
+
+          <button 
+            type="submit" 
+            className="auth-button"
+            disabled={loading}
+          >
+            {loading ? 'Загрузка...' : (isLogin ? 'Войти' : 'Зарегистрироваться')}
           </button>
         </form>
 
@@ -91,6 +175,7 @@ const AuthPage = () => {
               type="button" 
               className="switch-button"
               onClick={() => setIsLogin(!isLogin)}
+              disabled={loading}
             >
               {isLogin ? ' Зарегистрироваться' : ' Войти'}
             </button>

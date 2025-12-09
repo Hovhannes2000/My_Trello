@@ -9,8 +9,11 @@ const BoardPage = () => {
   const navigate = useNavigate();
   
   const { data: board, loading: boardLoading, error: boardError } = useApi(`/boards/${boardId}`);
-  const { data: columns, refetch: refetchColumns } = useApi(`/columns?boardId=${boardId}&_sort=order`);
-  const { data: cards, refetch: refetchCards } = useApi('/cards');
+  const { data: columnsData, refetch: refetchColumns } = useApi(`/columns/?board=${boardId}&ordering=order`);
+  const { data: cardsData, refetch: refetchCards } = useApi('/cards');
+
+  const columns = columnsData?.results || columnsData || [];
+  const cards = cardsData?.results || cardsData || [];
 
   const [showAddColumn, setShowAddColumn] = useState(false);
   const [newColumnTitle, setNewColumnTitle] = useState('');
@@ -28,8 +31,7 @@ const BoardPage = () => {
     try {
       await createColumn('/columns', {
         title: newColumnTitle.trim(),
-        boardId: parseInt(boardId),
-        order: columns ? columns.length + 1 : 1
+        board: parseInt(boardId)
       });
       setNewColumnTitle('');
       setShowAddColumn(false);
@@ -44,14 +46,7 @@ const BoardPage = () => {
     if (!window.confirm('Удалить колонку и все карточки в ней?')) return;
 
     try {
-      // Сначала удаляем все карточки в колонке
-      const columnCards = cards?.filter(card => card.columnId === columnId) || [];
-      for (const card of columnCards) {
-        await deleteColumn(`/cards/${card.id}`);
-      }
-      
-      // Затем удаляем саму колонку
-      await deleteColumn(`/columns/${columnId}`);
+      await deleteColumn(`/columns/${columnId}/`);
       refreshData();
     } catch (error) {
       console.error('Ошибка при удалении колонки:', error);
@@ -75,12 +70,12 @@ const BoardPage = () => {
       <div className="board-page-content">
         <div className="columns-container">
           {columns && columns
-            .sort((a, b) => a.order - b.order)
+            .sort((a, b) => (a.order || 0) - (b.order || 0))
             .map(column => (
               <Column
                 key={column.id}
                 column={column}
-                cards={cards?.filter(card => card.columnId === column.id) || []}
+                cards={cards?.filter(card => card.column.id === column.id) || []}
                 onUpdate={refreshData}
                 onDelete={handleDeleteColumn}
               />
