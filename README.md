@@ -31,7 +31,7 @@ https://www.figma.com/design/N2BL6Waw1ym44Q1YGWKhmv/Full_stack?node-id=10-8&t=Mu
 - `npm install react-scripts react react-dom` 
 
 ## Доступные скрипты
-- `npm run server` - Запуск json-server
+<!-- - `npm run server` - Запуск json-server -->
 - `npm start` - запуск development сервера
 
 # Backend
@@ -46,5 +46,5 @@ https://www.figma.com/design/N2BL6Waw1ym44Q1YGWKhmv/Full_stack?node-id=10-8&t=Mu
 - `cd app`
 - `./manage.py runserver`
 
-логин - admin
-пароль - 123
+логин - admin, tester1,  tester2
+пароль - 123,  aqswdefr, aqswdefr

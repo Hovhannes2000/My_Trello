@@ -1,6 +1,16 @@
 import { useState, useEffect, useCallback } from 'react';
 
-const API_BASE = 'http://localhost:3001';
+const API_BASE = 'http://localhost:8000/api';
+
+const getUrl = (endpoint) => {
+  if (endpoint.includes('?') || endpoint.endsWith('/')) return endpoint;
+  return `${endpoint}/`;
+};
+
+const getAuthHeader = () => {
+  const token = localStorage.getItem('access_token');
+  return token ? { 'Authorization': `Bearer ${token}` } : {};
+};
 
 export const useApi = (endpoint) => {
   const [data, setData] = useState(null);
@@ -11,14 +21,26 @@ export const useApi = (endpoint) => {
     try {
       setLoading(true);
       setError(null);
-      const response = await fetch(`${API_BASE}${endpoint}`);
+
+      const response = await fetch(`${API_BASE}${getUrl(endpoint)}`, {
+        headers: {
+          'Content-Type': 'application/json',
+          ...getAuthHeader()
+        }
+      });
       
+      if (response.status === 401) {
+        localStorage.clear();
+        window.location.href = '/auth';
+        return;
+      }
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
       
       const result = await response.json();
-      setData(result);
+      setData(result.results || result);
     } catch (err) {
       setError(err.message);
       console.error('API Error:', err);
@@ -54,6 +76,7 @@ export const useMutation = (method = 'GET', commonHeaders = {}) => {
         headers: {
           ...commonHeaders,
           ...headers,
+          ...getAuthHeader(),
         },
       };
       
@@ -61,17 +84,29 @@ export const useMutation = (method = 'GET', commonHeaders = {}) => {
         config.headers['Content-Type'] = 'application/json';
       }
 
+      if (isFormData && config.headers['Content-Type']) {
+        delete config.headers['Content-Type'];
+      }
+
       if (body && method !== 'GET') {
         config.body = isFormData ? body : JSON.stringify(body);
       }
       
-      const response = await fetch(`${API_BASE}${endpoint}`, config);
+      const response = await fetch(`${API_BASE}${getUrl(endpoint)}`, config);
       
+      if (response.status === 401) {
+        localStorage.clear();
+        window.location.href = '/auth';
+        throw new Error('Unauthorized');
+      }
+
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errJson = await response.json().catch(() => ({}));
+        const msg = errJson.detail || `HTTP error! status: ${response.status}`;
+        throw new Error(msg);
       }
       
-      if (method === 'DELETE' && response.status === 200) {
+      if ((method === 'DELETE' && response.status === 204) || response.status === 204) {
         return { success: true };
       }
       
@@ -86,4 +121,57 @@ export const useMutation = (method = 'GET', commonHeaders = {}) => {
   };
 
   return { mutate, loading, error };
+};
+
+export const useAuth = () => {
+  const login = async (username, password) => {
+    try {
+      const response = await fetch(`${API_BASE}/token/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      });
+      
+      if (!response.ok) throw new Error('Ошибка входа');
+      
+      const data = await response.json();
+      localStorage.setItem('access_token', data.access);
+      localStorage.setItem('refresh_token', data.refresh);
+      localStorage.setItem('user', JSON.stringify({ username }));
+      
+      return { success: true };
+    } catch (e) {
+      return { success: false, error: e.message };
+    }
+  };
+
+  const register = async (userData) => {
+    try {
+      const response = await fetch(`${API_BASE}/register/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(userData),
+      });
+      
+      if (!response.ok) {
+         const err = await response.json();
+         throw new Error(Object.values(err).flat().join(', ') || 'Ошибка');
+      }
+      
+      const data = await response.json();
+      localStorage.setItem('access_token', data.access);
+      localStorage.setItem('user', JSON.stringify(data.user));
+      
+      return { success: true };
+    } catch (e) {
+      return { success: false, error: e.message };
+    }
+  };
+
+  return { 
+    user: JSON.parse(localStorage.getItem('user')), 
+    login, 
+    register, 
+    logout: () => { localStorage.clear(); } 
+  };
 };

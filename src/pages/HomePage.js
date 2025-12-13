@@ -5,14 +5,16 @@ import { useApi } from '../hooks/useApi';
 import './HomePage.css';
 
 const HomePage = () => {
-  const { data: boards, loading, error, refetch } = useApi('/boards');
+  const { data: boardsData, loading, error, refetch } = useApi('/boards/');
+  
+  const boards = boardsData?.results || boardsData || [];
 
   const handleBoardUpdate = () => {
     refetch();
   };
 
-  if (loading) return <div className="home-page">Загрузка...</div>;
-  if (error) return <div className="home-page">Ошибка: {error}</div>;
+  if (loading) return <div className="home-page">Загрузка досок...</div>;
+  if (error) return <div className="home-page">Ошибка загрузки досок: {error}</div>;
 
   return (
     <div className="home-page">
@@ -21,7 +23,7 @@ const HomePage = () => {
       <main className="main-content">
         <SideNav />
         <BoardsContainer 
-          boards={boards || []} 
+          boards={boards} 
           onBoardsUpdate={handleBoardUpdate} 
         />
       </main>

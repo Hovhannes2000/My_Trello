@@ -2,7 +2,9 @@ import BoardCard from '../BoardCard/BoardCard';
 import './BoardsContainer.css';
 
 const BoardsContainer = ({ boards, onBoardsUpdate }) => {
-  if (!boards || boards.length === 0) {
+  const boardsArray = Array.isArray(boards) ? boards : [];
+
+  if (!boardsArray || boardsArray.length === 0) {
     return (
       <div className="boards-container">
         <h1 className="boards-container-title">Мои Доски</h1>
@@ -15,7 +17,7 @@ const BoardsContainer = ({ boards, onBoardsUpdate }) => {
     <div className="boards-container">
       <h1 className="boards-container-title">Мои Доски</h1>
       <div className="boards-grid">
-        {boards.map(board => (
+        {boardsArray.map(board => (
           <BoardCard 
             key={board.id} 
             board={board} 
