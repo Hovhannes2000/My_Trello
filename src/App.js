@@ -13,12 +13,8 @@ const PrivateRoute = ({ children }) => {
   const [isChecking, setIsChecking] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsChecking(false);
-    }, 500);
-
-    return () => clearTimeout(timer);
-  }, []);
+    setIsChecking(false);
+  }, [user]);
 
   if (isChecking) {
     return <div className="app">Проверка авторизации...</div>;
@@ -32,12 +28,8 @@ const PublicRoute = ({ children }) => {
   const [isChecking, setIsChecking] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsChecking(false);
-    }, 500);
-
-    return () => clearTimeout(timer);
-  }, []);
+    setIsChecking(false);
+  }, [user]);
 
   if (isChecking) {
     return <div className="app">Проверка авторизации...</div>;
