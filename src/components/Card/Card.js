@@ -7,7 +7,7 @@ const Card = ({ card, onUpdate }) => {
 
   const handleDragStart = (e) => {
     e.dataTransfer.setData('cardId', card.id.toString());
-    e.dataTransfer.setData('sourceColumnId', card.columnId.toString());
+    e.dataTransfer.setData('sourceColumnId', card.column?.toString() || card.columnId?.toString());
     e.dataTransfer.effectAllowed = 'move';
   };
 
@@ -28,8 +28,8 @@ const Card = ({ card, onUpdate }) => {
     }
   };
 
-  const dueDateFormatted = formatDueDate(card.dueDate);
-  const isOverdue = card.dueDate && new Date(card.dueDate) < new Date();
+  const dueDateFormatted = formatDueDate(card.due_date || card.dueDate);
+  const isOverdue = (card.due_date || card.dueDate) && new Date(card.due_date || card.dueDate) < new Date();
 
   return (
     <>
@@ -50,6 +50,10 @@ const Card = ({ card, onUpdate }) => {
         )}
         
         <h4 className="card-title">{card.title}</h4>
+        
+        {card.description && (
+          <p className="card-description">{card.description}</p>
+        )}
         
         {dueDateFormatted && (
           <div className={`card-due-date ${isOverdue ? 'overdue' : ''}`}>

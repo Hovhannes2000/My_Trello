@@ -22,17 +22,18 @@ const Column = ({ column, cards, onUpdate, onDelete }) => {
       await createCard('/cards', {
         title: newCardTitle.trim(),
         description: '',
-        columnId: column.id,
+        column: column.id,
         order: cards.length + 1,
+        assigned_to: [],
         labels: [],
-        dueDate: null
+        due_date: null
       });
       setNewCardTitle('');
       setShowAddCard(false);
       onUpdate();
     } catch (error) {
       console.error('Ошибка при создании карточки:', error);
-      alert('Не удалось создать карточку');
+      alert(`Не удалось создать карточку: ${error.message}`);
     }
   };
 
@@ -57,8 +58,13 @@ const Column = ({ column, cards, onUpdate, onDelete }) => {
       return;
     }
 
+    if (columnTitle === column.title) {
+      setIsEditingTitle(false);
+      return;
+    }
+
     try {
-      await updateColumn(`/columns/${column.id}`, {
+      await updateColumn(`/columns/${column.id}/`, {
         title: columnTitle.trim()
       });
       setIsEditingTitle(false);
@@ -104,13 +110,19 @@ const Column = ({ column, cards, onUpdate, onDelete }) => {
     if (sourceColumnId === column.id) return;
 
     try {
-      await updateCard(`/cards/${cardId}`, { 
-        columnId: column.id,
-        order: cards.length + 1
-      });
+      const maxOrder = cards.length > 0 
+        ? Math.max(...cards.map(c => c.order || 0))
+        : 0;
+      const newOrder = maxOrder + 1;
+      
+      await updateCard(`/cards/${cardId}/`, { 
+        column_id: column.id,
+        order: newOrder
+      });     
       onUpdate();
     } catch (error) {
       console.error('Ошибка при перемещении карточки:', error);
+      alert(`Не удалось переместить карточку: ${error.message}`);
     }
   };
 
@@ -141,11 +153,11 @@ const Column = ({ column, cards, onUpdate, onDelete }) => {
             onClick={handleTitleClick}
             title="Кликните для редактирования"
           >
-            {columnTitle}
+            {column.title}
           </h3>
         )}
         <div className="column-actions">
-          <span className="cards-count">{cards.length}</span>
+          <span className="cards-count">{sortedCards.length}</span>
           <button 
             className="column-delete-btn"
             onClick={() => onDelete(column.id)}

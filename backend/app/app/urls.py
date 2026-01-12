@@ -19,20 +19,26 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from rest_framework import routers
-from users.views import UserViewSet
+
+from users.views import UserViewSet, RegisterView, LoginView, CurrentUserView
 from boards.views import BoardViewSet, BoardColumnsListView
 from columns.views import ColumnViewSet, ColumnCardsListView
 from cards.views import CardViewSet
 
 router = routers.DefaultRouter()
-router.register(r'users', UserViewSet)
-router.register(r'boards', BoardViewSet)
-router.register(r'columns', ColumnViewSet)
-router.register(r'cards', CardViewSet)
+router.register(r'users', UserViewSet, basename='user')
+router.register(r'boards', BoardViewSet, basename='board')
+router.register(r'columns', ColumnViewSet, basename='column')
+router.register(r'cards', CardViewSet, basename='card')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include(router.urls)),
+    
+    path('api/token/', LoginView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', LoginView.as_view(), name='token_refresh'),
+    path('api/register/', RegisterView.as_view(), name='register'),
+    path('api/me/', CurrentUserView.as_view(), name='current-user'),
     
     # Nested routes
     path('api/boards/<int:board_id>/columns/', BoardColumnsListView.as_view(), name='board-columns-list'),

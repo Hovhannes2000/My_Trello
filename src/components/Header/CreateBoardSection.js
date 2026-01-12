@@ -9,8 +9,11 @@ const CreateBoardSection = ({ onBoardCreated }) => {
   const createBoard = async () => {
     if (newBoardTitle.trim() && !loading) {
       try {
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
         await createBoardMutation('/boards', {
-          title: newBoardTitle.trim()
+          title: newBoardTitle.trim(),
+          owner: user?.id || 1,
+          members: []
         });
         setNewBoardTitle('');
         setShowBoardInput(false);
@@ -35,6 +38,14 @@ const CreateBoardSection = ({ onBoardCreated }) => {
     }
   };
 
+  const handleBlur = () => {
+    if (newBoardTitle.trim()) {
+      createBoard();
+    } else {
+      setShowBoardInput(false);
+    }
+  };
+
   return (
     <div className="create-board-section">
       {showBoardInput ? (
@@ -47,7 +58,7 @@ const CreateBoardSection = ({ onBoardCreated }) => {
             value={newBoardTitle}
             onChange={(e) => setNewBoardTitle(e.target.value)}
             onKeyDown={handleKeyDown}
-            onBlur={createBoard}
+            onBlur={handleBlur}
             disabled={loading}
           />
         </div>
